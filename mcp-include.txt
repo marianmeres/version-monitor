@@ -1,0 +1,12 @@
+Framework-agnostic, browser-safe detection that a deployed web app has changed
+underneath a running client, so it can prompt + reload (or reload silently).
+Covers two vectors: a proactive poll of a version manifest (default
+/version.json) compared against the build's baked version via createVersionMonitor
+(reactive, Svelte-store-compatible status; non-overlapping poll loop; optional
+backoff; one-shot onUpdateAvailable callback), and a reactive stale-chunk guard
+(guardChunkErrors, lazyImport, isChunkLoadError) that catches the "failed to fetch
+dynamically imported module" error after a deploy removes a hashed chunk and
+reloads once. The version source of truth is the package.json/deno.json version
+field (not a git SHA). Runtime-only: it consumes a manifest, it does not produce
+one. Useful for SPA update notifications, forcing reloads after deploys, and
+recovering from stale lazy-loaded chunks.
