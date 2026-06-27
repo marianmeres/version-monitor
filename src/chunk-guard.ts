@@ -15,6 +15,7 @@ const CHUNK_ERROR_PATTERNS: readonly RegExp[] = [
 	/Failed to fetch dynamically imported module/i, // Chromium
 	/error loading dynamically imported module/i, // WebKit / Safari
 	/Importing a module script failed/i, // Firefox
+	/Unable to preload (CSS|module) for/i, // Vite __vitePreload preload failure (CSS/module dep)
 ];
 
 /** Best-effort extraction of a message string from an arbitrary error/event. */

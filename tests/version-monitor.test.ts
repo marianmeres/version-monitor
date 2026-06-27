@@ -299,11 +299,15 @@ Deno.test("loop runs off-browser; stop() ends it cleanly", async () => {
 
 // --- chunk guard -----------------------------------------------------------
 
-Deno.test("isChunkLoadError matches the three browser messages + shapes", () => {
+Deno.test("isChunkLoadError matches the browser messages + Vite preload + shapes", () => {
 	const positives: unknown[] = [
 		"Failed to fetch dynamically imported module: https://x/a.js",
 		"error loading dynamically imported module",
 		"Importing a module script failed.",
+		// Vite __vitePreload failures (CSS link or module dep) — dispatched as
+		// vite:preloadError but also surfaced as plain Errors in some flows.
+		"Unable to preload CSS for https://x/assets/Foo-abcd1234.css",
+		new Error("Unable to preload module for /assets/Bar-9f8e7d6c.js"),
 		new Error("Failed to fetch dynamically imported module"),
 		{ reason: new Error("error loading dynamically imported module") }, // rejection event
 		{ message: "Importing a module script failed" }, // error event
